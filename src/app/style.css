@@ -1,0 +1,10 @@
+:root { color-scheme: light; font: 1.1rem/1.65 system-ui, sans-serif; color: #183433; }
+body { margin: 0; }
+main { max-width: 64rem; padding: 3rem 1.25rem; margin: auto; }
+h1 { line-height: 1.15; }
+a { color: #006963; }
+img, video { max-width: 100%; height: auto; }
+.inquiry-form, .inquiry-form label:not([hidden]) { display: grid; gap: .4rem; }
+.inquiry-form { max-width: 36rem; gap: 1rem; }
+.inquiry-form input, .inquiry-form textarea, .inquiry-form button { padding: .5rem; font: inherit; }
+.inquiry-form button { justify-self: start; }
