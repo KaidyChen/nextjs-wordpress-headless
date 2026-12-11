@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { decode } from 'he';
 import { Article } from '../../components/article';
+import { Homepage } from '../../components/homepage';
+import { projectHome } from '../../lib/homepage';
 import { mediaUrl } from '../../lib/media';
 import { entryAt, home, homeMetadata, metadata } from '../../lib/wordpress';
 
@@ -25,6 +27,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 export default async function Page(props: Props) {
   const path = await uri(props);
   const entry = await entryAt(path, await cursor(props));
+  if (projectHome && path === '/') return <Homepage />;
   if (entry && 'posts' in entry) return <><Article {...entry} /><ul>{entry.posts.nodes.map(post =>
     <li key={post.uri}><a href={post.uri}>{decode(post.title)}</a></li>)}</ul>
     {entry.posts.pageInfo.hasNextPage && <a rel="next" href={`?after=${encodeURIComponent(entry.posts.pageInfo.endCursor)}`}>Next page</a>}</>;

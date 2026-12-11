@@ -1,0 +1,458 @@
+/* ==========================================================================
+   PCB Quote and PCB Assembly Quote — /pcb-quote-and-pcb-assembly-quote/
+   Scope: .pq-page  (root also carries global .project-home for tokens)
+   ========================================================================== */
+
+.pq-page {
+  background: #fff;
+  color: var(--home-ink);
+}
+
+/* Shared centered section heading --------------------------------------- */
+.pq-page .pq-h2 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+
+/* Buttons --------------------------------------------------------------- */
+.pq-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  cursor: pointer;
+}
+.pq-btn-primary {
+  color: #fff;
+  background: var(--home-blue);
+}
+.pq-btn-primary:hover {
+  background: #1757cc;
+}
+.pq-btn-outline {
+  color: var(--home-blue);
+  background: #fff;
+  border-color: var(--home-blue);
+}
+.pq-btn-outline:hover {
+  background: #f4f8ff;
+}
+.pq-btn {
+  width: 219px;
+  height: 55px;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.pq-btn.pq-btn-sm {
+  width: 190px;
+  height: 40px;
+  font-size: 16px;
+  line-height: 16px;
+}
+
+/* Hero ------------------------------------------------------------------ */
+.pq-hero {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+  background: #eaf3ff url("/media/2026/12/PCB-Quote-and-PCB-Assembly-Quote-Banner.webp") right center / cover no-repeat;
+}
+.pq-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #eaf3ff 0%, rgba(234, 243, 255, 0.92) 38%, rgba(234, 243, 255, 0) 62%);
+  pointer-events: none;
+}
+.pq-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding: 126px 0 60px;
+}
+.pq-hero h1 {
+  margin: 0;
+  max-width: 764px;
+  color: var(--home-blue);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 53px;
+}
+.pq-hero p {
+  margin: 26px 0 0;
+  max-width: 756px;
+  color: #112145;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23px;
+}
+.pq-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 33px;
+  margin-top: 89px;
+}
+
+/* Choose the Right Quote Path ------------------------------------------- */
+.pq-paths {
+  padding: 80px 0 91px;
+}
+.pq-path-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 60px;
+}
+.pq-path-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+  border-radius: 10px;
+  background: #fff;
+}
+.pq-path-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 588 / 250;
+  object-fit: cover;
+}
+.pq-path-body {
+  flex: 1;
+  padding: 46px 46px 36px;
+}
+.pq-path-body h3 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.pq-path-desc {
+  margin: 18px 0 0;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+}
+.pq-path-rule {
+  display: block;
+  height: 1px;
+  margin-top: 24px;
+  background: #e3e9f2;
+}
+.pq-path-bullets {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+}
+.pq-path-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+}
+.pq-path-bullets li + li {
+  margin-top: 18px;
+}
+.pq-dot {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--home-blue);
+}
+.pq-path-body .pq-btn {
+  margin-top: 33px;
+}
+
+/* Not Sure What Files You Need ------------------------------------------ */
+.pq-files {
+  padding: 64px 0;
+  background: #f5f9ff;
+}
+.pq-files-body {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  margin-top: 60px;
+}
+.pq-files-img {
+  flex: 0 0 610px;
+  display: block;
+  width: 610px;
+  max-width: 100%;
+  aspect-ratio: 610 / 265;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.pq-files-text {
+  flex: 1;
+  min-width: 0;
+}
+.pq-files-text p {
+  margin: 0;
+  max-width: 442px;
+  color: var(--home-muted);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.pq-files-text .pq-btn {
+  margin-top: 36px;
+}
+
+/* How the Quote Process Works ------------------------------------------- */
+.pq-process {
+  padding: 80px 0 0;
+}
+.pq-process-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 60px;
+}
+.pq-process-track {
+  position: absolute;
+  top: 36px;
+  left: 36px;
+  right: 36px;
+  height: 2px;
+  background: #d8e5ed;
+}
+.pq-step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.pq-step-icon {
+  display: block;
+  width: 73px;
+  height: 73px;
+}
+.pq-step-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.pq-step h3 {
+  margin: 20px 0 0;
+  color: var(--home-blue);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+}
+.pq-step p {
+  margin: 8px 0 0;
+  max-width: 225px;
+  color: var(--home-muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+}
+
+/* FAQ ------------------------------------------------------------------- */
+.pq-faq {
+  padding: 100px 0 80px;
+  background: #fff;
+}
+.pq-faq h2 {
+  margin: 0 0 27px;
+  color: #000;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 21.6px;
+  text-align: left;
+}
+/* Reuse global .faq-list / .faq-chevron; override question size */
+.pq-faq .faq-list summary {
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .pq-hero {
+    min-height: 500px;
+  }
+  .pq-hero-inner {
+    padding-top: 96px;
+  }
+  .pq-hero h1 {
+    font-size: 42px;
+    line-height: 46px;
+  }
+  .pq-hero p {
+    font-size: 18px;
+  }
+  .pq-hero-actions {
+    margin-top: 56px;
+    gap: 24px;
+  }
+  .pq-files-img {
+    flex-basis: 480px;
+    width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pq-hero {
+    min-height: 440px;
+  }
+  .pq-hero-inner {
+    padding: 80px 0 48px;
+  }
+  .pq-hero h1 {
+    font-size: 34px;
+    line-height: 38px;
+  }
+  .pq-hero p {
+    font-size: 17px;
+    line-height: 24px;
+  }
+  .pq-page .pq-h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+  .pq-paths {
+    padding: 60px 0 64px;
+  }
+  .pq-path-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    margin-top: 44px;
+  }
+  .pq-path-body {
+    padding: 30px 24px 26px;
+  }
+  .pq-path-desc,
+  .pq-path-bullets li {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pq-files {
+    padding: 56px 0;
+  }
+  .pq-files-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+    margin-top: 40px;
+  }
+  .pq-files-img {
+    width: 100%;
+    flex-basis: auto;
+  }
+  .pq-files-text p {
+    max-width: none;
+  }
+  .pq-process {
+    padding-top: 64px;
+  }
+  .pq-process-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 24px;
+    margin-top: 48px;
+  }
+  .pq-process-track {
+    display: none;
+  }
+  .pq-faq {
+    padding: 72px 0 60px;
+  }
+  .pq-faq h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+  /* Mobile FAQ: question 18px / answer 16px */
+  .pq-faq .faq-list summary {
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .pq-faq .faq-list details > p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pq-hero {
+    min-height: 400px;
+    background-position: 78% center;
+  }
+  .pq-hero-inner {
+    padding: 64px 0 40px;
+  }
+  .pq-hero h1 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+  .pq-hero p {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pq-hero-actions {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 40px;
+  }
+  .pq-hero-actions .pq-btn {
+    width: 100%;
+  }
+  .pq-page .pq-h2 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+  .pq-btn.pq-btn-sm {
+    width: 100%;
+  }
+  .pq-process-grid {
+    gap: 32px 16px;
+  }
+  .pq-step-icon {
+    width: 60px;
+    height: 60px;
+  }
+  .pq-step h3 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .pq-step p {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pq-faq {
+    padding: 60px 0 52px;
+  }
+  .pq-faq h2 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+}

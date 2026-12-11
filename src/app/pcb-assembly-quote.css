@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Request a PCB Assembly Quote — /pcb-assembly-quote/
+   Reuses the .pqf-* form system from pcb-quote.css; .pqa-* adds page specifics.
+   ========================================================================== */
+
+.pqa-page .pqf-hero {
+  background-image: url("/media/2026/12/Request-a-PCB-Assembly-Quote-Banner.webp");
+}
+
+/* Figma: card titles and subtitles are left-aligned on this page */
+.pqa-page .pqf-card h2,
+.pqa-page .pqf-sub {
+  text-align: left;
+}
+.pqa-page .pqf-sub + .pqf-group {
+  margin-top: 60px;
+}
+
+/* Two-column option chips */
+.pqf-chips--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px 29px;
+}
+
+/* Full-width radio rows — Assembly Type ---------------------------------- */
+.pqa-choices {
+  display: grid;
+  gap: 10px;
+}
+.pqa-choice {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  min-height: 50px;
+  padding: 0 16px 0 27px;
+  background: #fff;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+  border-radius: 5px;
+  box-shadow: 0 4px 22px rgba(26, 46, 75, 0.04);
+  cursor: pointer;
+}
+.pqa-choice input,
+.pqa-mini input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.pqa-choice-label {
+  flex: 0 0 180px;
+  color: #1e1e1e;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+.pqa-choice-desc {
+  flex: 1;
+  min-width: 0;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+.pqa-choice:hover {
+  border-color: rgba(29, 99, 230, 0.45);
+}
+.pqa-choice:has(input:checked) {
+  border-color: var(--home-blue);
+}
+.pqa-choice input:checked ~ .pqf-radio {
+  background: var(--home-blue);
+}
+.pqa-choice:has(input:focus-visible) {
+  outline: 2px solid var(--home-blue);
+  outline-offset: 2px;
+}
+
+/* Component Requirements ------------------------------------------------ */
+.pqa-requirements .pqf-label {
+  margin-bottom: 13px;
+}
+.pqa-switch-item + .pqa-switch-item {
+  margin-top: 20px;
+}
+.pqa-question {
+  margin: 0 0 15px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+.pqa-switch-chips {
+  display: flex;
+  gap: 11px;
+}
+.pqa-mini {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 80px;
+  height: 30px;
+  padding: 0 8px 0 24px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  background: #fff;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+  border-radius: 5px;
+  box-shadow: 0 4px 22px rgba(26, 46, 75, 0.04);
+  cursor: pointer;
+}
+.pqa-mini:hover {
+  border-color: rgba(29, 99, 230, 0.45);
+}
+.pqa-mini:has(input:checked) {
+  border-color: var(--home-blue);
+}
+.pqa-mini input:checked ~ .pqf-radio {
+  background: var(--home-blue);
+}
+.pqa-mini:has(input:focus-visible) {
+  outline: 2px solid var(--home-blue);
+  outline-offset: 2px;
+}
+
+/* Project Description ---------------------------------------------------- */
+.pqa-desc-label {
+  margin-bottom: 10px;
+}
+.pqa-hint {
+  margin: 0 0 20px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 768px) {
+  .pqf-chips--two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pqa-choices {
+    gap: 10px;
+  }
+  .pqa-choice {
+    display: grid;
+    grid-template-columns: 8px minmax(0, 1fr);
+    gap: 6px 10px;
+    align-items: start;
+    min-height: 0;
+    padding: 12px 14px 12px 16px;
+  }
+  .pqa-choice .pqf-radio {
+    margin-top: 6px;
+  }
+  .pqa-choice-label,
+  .pqa-choice-desc {
+    grid-column: 2;
+    flex: none;
+  }
+  .pqa-choice-label {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pqa-choice-desc {
+    font-size: 15px;
+    line-height: 21px;
+  }
+  .pqa-question {
+    margin-bottom: 10px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pqa-mini {
+    width: 92px;
+    height: 34px;
+    padding-left: 20px;
+    font-size: 15px;
+  }
+  .pqa-hint {
+    font-size: 15px;
+    line-height: 20px;
+  }
+}

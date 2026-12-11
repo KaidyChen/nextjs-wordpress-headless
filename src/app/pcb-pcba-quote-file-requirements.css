@@ -1,0 +1,467 @@
+/* ==========================================================================
+   PCB & PCBA Quote File Requirements — /pcb-pcba-quote-file-requirements/
+   Scope: .qfr-page  (root also carries global .project-home for tokens)
+   ========================================================================== */
+
+.qfr-page {
+  background: #fff;
+  color: var(--home-ink);
+}
+
+/* Shared centered section heading + subtitle ----------------------------- */
+.qfr-page .qfr-h2 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+
+.qfr-sub {
+  margin: 20px auto 0;
+  max-width: 1000px;
+  color: var(--home-muted);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+
+/* Hero ------------------------------------------------------------------ */
+.qfr-hero {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+  background: #eef6ff url("/media/2026/12/PCB-PCBA-Quote-File-Requirements-Banner.webp") center / cover no-repeat;
+}
+
+.qfr-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #eaf3ff 0%, rgba(234, 243, 255, 0.88) 36%, rgba(234, 243, 255, 0) 60%);
+  pointer-events: none;
+}
+
+.qfr-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding: 170px 0 60px;
+}
+
+.qfr-hero h1 {
+  margin: 0;
+  max-width: 542px;
+  color: var(--home-blue);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 53px;
+}
+
+.qfr-hero p {
+  margin: 20px 0 0;
+  max-width: 420px;
+  color: #112145;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23px;
+}
+
+/* Checklist table ------------------------------------------------------- */
+.qfr-checklist {
+  padding: 80px 0 0;
+}
+
+.qfr-table-scroll {
+  margin-top: 60px;
+  overflow-x: auto;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.qfr-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.qfr-table tr {
+  display: grid;
+  grid-template-columns: 303px 231px 251px minmax(0, 1fr);
+  min-height: 62px;
+}
+
+.qfr-table th,
+.qfr-table td {
+  display: flex;
+  align-items: center;
+  padding: 10px 16px 10px 36px;
+  text-align: left;
+}
+
+.qfr-table thead th {
+  background: #f5f9ff;
+  color: var(--home-ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+
+.qfr-table tbody td {
+  color: var(--home-muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+  border-top: 1px solid rgba(223, 223, 223, 0.5);
+}
+
+.qfr-table .qfr-purpose {
+  line-height: 18px;
+}
+
+.qfr-status {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+
+.qfr-dash {
+  display: inline-block;
+  width: 34px;
+  height: 1px;
+  background: #5a6b85;
+  vertical-align: middle;
+}
+
+/* Build a Clear Project Package ----------------------------------------- */
+.qfr-package {
+  margin-top: 107px;
+  padding: 58px 0 78px;
+  background: #f5f9ff;
+}
+
+.qfr-package-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  margin-top: 48px;
+}
+
+.qfr-package-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.qfr-package-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 588 / 250;
+  object-fit: cover;
+}
+
+.qfr-package-body {
+  flex: 1;
+  padding: 46px 46px 34px;
+}
+
+.qfr-package-body h3 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+
+.qfr-package-rule {
+  display: block;
+  height: 1px;
+  margin: 18px 0 0;
+  background: #e3e9f2;
+}
+
+.qfr-package-list {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qfr-package-list > div + div {
+  margin-top: 25px;
+}
+
+.qfr-package-list dt {
+  color: var(--home-blue);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+
+.qfr-package-list dd {
+  margin: 8px 0 0;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+}
+
+/* Keep the Project Package Consistent ----------------------------------- */
+.qfr-consistent {
+  padding-top: 100px;
+}
+
+.qfr-consistent-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px 40px;
+  margin-top: 54px;
+}
+
+.qfr-tip-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+  min-height: 151px;
+  padding: 38px 40px;
+  border: 1px solid #dfdfdf;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.qfr-icon {
+  position: relative;
+  flex: 0 0 auto;
+  width: 43px;
+  height: 43px;
+}
+
+.qfr-icon svg {
+  position: absolute;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qfr-tip-card h3 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+
+.qfr-tip-card p {
+  margin: 8px 0 0;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+}
+
+.qfr-progress {
+  margin-top: 25px;
+  padding: 23px 40px;
+  border: 1px solid #dfdfdf;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.qfr-progress h3 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+}
+
+.qfr-progress p {
+  margin: 10px 0 0;
+  max-width: 980px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+}
+
+/* FAQ ------------------------------------------------------------------- */
+.qfr-faq {
+  padding: 100px 0 80px;
+  background: #fff;
+}
+
+.qfr-faq h2 {
+  margin: 0 0 27px;
+  color: #000;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 21.6px;
+  text-align: left;
+}
+
+/* Reuse global .faq-list / .faq-chevron; only override question size */
+.qfr-faq .faq-list summary {
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .qfr-table tr {
+    grid-template-columns: 1.3fr 1fr 1fr 1.7fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .qfr-hero {
+    min-height: 480px;
+  }
+  .qfr-hero-inner {
+    padding-top: 120px;
+  }
+  .qfr-hero h1 {
+    max-width: 520px;
+    font-size: 42px;
+    line-height: 46px;
+  }
+  .qfr-hero p {
+    font-size: 18px;
+  }
+  .qfr-checklist {
+    padding-top: 64px;
+  }
+  .qfr-package {
+    margin-top: 80px;
+    padding: 48px 0 64px;
+  }
+  .qfr-consistent {
+    padding-top: 80px;
+  }
+  .qfr-faq {
+    padding-top: 80px;
+  }
+}
+
+@media (max-width: 768px) {
+  .qfr-hero {
+    min-height: 420px;
+  }
+  .qfr-hero-inner {
+    padding-top: 90px;
+  }
+  .qfr-hero h1 {
+    font-size: 34px;
+    line-height: 38px;
+  }
+  .qfr-hero p {
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .qfr-page .qfr-h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+  .qfr-sub {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .qfr-table-scroll {
+    margin-top: 40px;
+  }
+  .qfr-table tr {
+    grid-template-columns: 1.3fr 1fr 1fr 1.7fr;
+    min-height: 54px;
+  }
+  .qfr-table th,
+  .qfr-table td {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .qfr-table thead th {
+    font-size: 14px;
+  }
+  .qfr-package-grid,
+  .qfr-consistent-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .qfr-package-body {
+    padding: 28px 24px 24px;
+  }
+  .qfr-tip-card {
+    min-height: 0;
+    padding: 24px;
+    gap: 20px;
+  }
+  .qfr-icon {
+    width: 38px;
+    height: 38px;
+  }
+  .qfr-progress {
+    padding: 20px 22px;
+  }
+  .qfr-faq h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  .qfr-hero {
+    min-height: 380px;
+  }
+  .qfr-hero-inner {
+    padding-top: 72px;
+  }
+  .qfr-hero h1 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+  .qfr-page .qfr-h2 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+  .qfr-checklist {
+    padding-top: 48px;
+  }
+  .qfr-package {
+    margin-top: 60px;
+    padding: 40px 0 52px;
+  }
+  .qfr-consistent {
+    padding-top: 60px;
+  }
+  .qfr-faq {
+    padding: 60px 0 56px;
+  }
+  .qfr-tip-card p{
+    font-size: 16px;
+  }
+  .qfr-faq .faq-list summary {
+  font-size: 20px;
+  }
+  .faq-list details > p {
+    font-size: 16px;
+  }
+}

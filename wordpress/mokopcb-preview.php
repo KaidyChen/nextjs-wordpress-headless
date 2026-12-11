@@ -2,7 +2,7 @@
 /**
  * Plugin Name: MOKOPCB Headless Preview
  * Description: Send authenticated page and post previews to a configured Next.js frontend.
- * Version: 1.3.0
+ * Version: 1.4.0
  */
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/inquiries.php';

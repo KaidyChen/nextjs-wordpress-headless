@@ -1,0 +1,663 @@
+/* ==========================================================================
+   PCB Surface Finishes — /pcb-surface-finishes/
+   Authority: Figma node 116:25
+   ========================================================================== */
+
+.psf-page {
+  background: #fff;
+  color: var(--home-ink);
+}
+
+/* Hero ------------------------------------------------------------------- */
+.psf-hero {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+  background: #eef7ff url("/media/2026/12/PCB-Surface-Finishes-Banner.webp") right center / cover no-repeat;
+}
+.psf-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #eef7ff 0%, rgba(238, 247, 255, 0.94) 34%, rgba(238, 247, 255, 0) 62%);
+  pointer-events: none;
+}
+.psf-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 48px), 1486px);
+  margin-inline: auto;
+  padding-top: 153px;
+}
+.psf-hero h1 {
+  margin: 0;
+  color: var(--home-blue);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 53px;
+  letter-spacing: -0.45px;
+}
+.psf-hero p {
+  margin: 20px 0 0;
+  max-width: 591px;
+  color: #112145;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23px;
+}
+.psf-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 253px;
+  height: 55px;
+  margin-top: 121px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  text-decoration: none;
+  background: var(--home-blue);
+  border-radius: 10px;
+}
+.psf-hero-btn:hover {
+  background: #1757cc;
+}
+
+/* Shared headings -------------------------------------------------------- */
+.psf-h2 {
+  margin: 0;
+  color: #0f1e33;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+
+/* Surface finish options ------------------------------------------------- */
+.psf-options {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding: 80px 0 0;
+}
+.psf-finishes {
+  display: grid;
+  gap: 50px;
+  margin-top: 60px;
+}
+.psf-finish {
+  display: grid;
+  grid-template-columns: 500px minmax(0, 1fr);
+  min-height: 420px;
+  background: #fff;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+}
+.psf-finish-media {
+  position: relative;
+  min-height: 100%;
+  overflow: hidden;
+  background: #f5f9ff;
+}
+.psf-finish-media img {
+  object-fit: cover;
+}
+.psf-finish-body {
+  padding: 44px 38px 40px 45px;
+}
+.psf-finish-body h3 {
+  margin: 0;
+  color: #0f1e33;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.psf-finish-desc {
+  margin: 16px 0 0;
+  color: var(--home-muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+}
+.psf-proscons {
+  display: grid;
+  grid-template-columns: 202px 349px;
+  gap: 82px;
+  margin-top: 49px;
+}
+.psf-pc {
+  border-top: 1px solid #d8e5ed;
+  padding-top: 22px;
+}
+.psf-pc-title {
+  margin: 0 0 16px;
+  color: #0f1e33;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.psf-pc ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.psf-pc li {
+  position: relative;
+  padding-left: 13px;
+  color: var(--home-muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+}
+.psf-pc li + li {
+  margin-top: 13px;
+}
+.psf-pc li::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background: var(--home-blue);
+  border-radius: 50%;
+}
+
+/* Comparison table ------------------------------------------------------- */
+.psf-compare {
+  margin-top: 100px;
+  padding: 56px 0;
+  background: #f5f9ff;
+}
+.psf-compare .psf-h2 {
+  padding-inline: 24px;
+}
+.psf-table-scroll {
+  width: min(calc(100% - 48px), 1216px);
+  margin: 60px auto 0;
+  overflow-x: auto;
+}
+.psf-table {
+  display: flex;
+  flex-direction: column;
+}
+/* Grid tracks are fixed at the Figma widths (1216px total). Without an explicit
+   width the row box stays at the container width, so trailing columns (e.g.
+   Relative Cost on mobile) would render outside the row background/border. */
+.psf-t-compare,
+.psf-t-apps {
+  width: 1216px;
+}
+.psf-tr {
+  display: grid;
+  align-items: center;
+  min-height: 60px;
+  margin-top: -1px;
+  background: #f4faff;
+  border: 1px solid #d8e5ed;
+}
+.psf-tr:nth-child(odd) {
+  background: #edf6ff;
+}
+.psf-tr.psf-th {
+  margin-top: 0;
+  background: #203869;
+  border-color: #d8e5ed;
+}
+.psf-tr span {
+  color: #2f2f2f;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 23px;
+  letter-spacing: -0.45px;
+}
+.psf-th span {
+  color: #fff;
+  font-weight: 700;
+}
+.psf-t-compare .psf-tr {
+  grid-template-columns: 200px 199px 281px 163px 218px 155px;
+}
+.psf-t-compare .psf-tr > span:nth-child(1) {
+  padding-left: 31px;
+  color: #000;
+}
+.psf-t-compare .psf-tr > span:nth-child(2) {
+  padding-left: 39px;
+}
+.psf-t-compare .psf-tr > span:nth-child(3) {
+  padding-left: 78px;
+}
+.psf-t-compare .psf-tr > span:nth-child(4) {
+  padding-left: 15px;
+}
+.psf-t-compare .psf-tr > span:nth-child(5) {
+  padding-left: 57px;
+}
+.psf-t-compare .psf-tr > span:nth-child(6) {
+  padding-left: 37px;
+}
+.psf-t-compare .psf-th > span:nth-child(n + 2) {
+  padding-left: 0;
+}
+.psf-t-compare .psf-th > span:nth-child(1) {
+  color: #fff;
+}
+
+/* Key factors ------------------------------------------------------------ */
+.psf-factors {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding-top: 95px;
+}
+.psf-factors-sub {
+  margin: 20px 0 0;
+  color: var(--home-blue);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 23px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+.psf-factors-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px 52px;
+  margin-top: 60px;
+}
+.psf-factor {
+  padding-bottom: 40px;
+  border-bottom: 1px solid #e3e9f2;
+}
+.psf-factor-head {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+.psf-factor-num {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  color: var(--home-blue);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 20px;
+  border: 1px solid var(--home-blue);
+  border-radius: 5px;
+}
+.psf-factor-title h3 {
+  margin: 0;
+  color: var(--home-blue);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.psf-factor-rule {
+  display: block;
+  width: 51px;
+  height: 4px;
+  margin-top: 21px;
+  background: var(--home-blue);
+}
+.psf-factor > p {
+  max-width: 501px;
+  margin: 15px 0 0 67px;
+  color: var(--home-muted);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 23px;
+  letter-spacing: -0.45px;
+}
+
+/* Application table ------------------------------------------------------ */
+.psf-apps {
+  margin-top: 100px;
+  padding: 65px 0 73px;
+  background: #f5f9ff;
+}
+.psf-apps-title {
+  margin: 0;
+  padding-inline: 24px;
+  color: var(--home-blue);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 23px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+.psf-apps .psf-table-scroll {
+  margin-top: 60px;
+}
+.psf-t-apps .psf-tr {
+  grid-template-columns: 393px 362px minmax(0, 1fr);
+}
+.psf-t-apps .psf-tr span {
+  color: #000;
+}
+.psf-t-apps .psf-tr > span:nth-child(1) {
+  padding-left: 43px;
+}
+.psf-t-apps .psf-th span {
+  color: #fff;
+}
+
+/* FAQ -------------------------------------------------------------------- */
+.psf-faq {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding-top: 100px;
+}
+.psf-faq h2 {
+  margin: 0;
+  color: #000;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 21.6px;
+  letter-spacing: -0.45px;
+}
+.psf-faq details {
+  border-bottom: 1px solid #e3e9f2;
+}
+.psf-faq details:first-of-type {
+  margin-top: 45px;
+}
+.psf-faq summary {
+  display: block;
+  padding: 25px 0 24px;
+  color: #2D2D2D;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 30px;
+  letter-spacing: -0.45px;
+  cursor: pointer;
+  list-style: none;
+}
+.psf-faq summary::-webkit-details-marker {
+  display: none;
+}
+.psf-faq details:first-of-type summary {
+  padding-top: 0;
+}
+.psf-faq details[open] summary {
+  padding-bottom: 8px;
+  color: var(--home-blue);
+}
+.psf-faq details > p {
+  max-width: 1189px;
+  margin: 0 0 36px;
+  color: #838383;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 23px;
+  letter-spacing: -0.45px;
+}
+
+/* CTA -------------------------------------------------------------------- */
+.psf-cta {
+  margin-top: 141px;
+  padding: 77px 24px 68px;
+  min-height: 350px;
+  text-align: center;
+  background: #0b1a33;
+}
+.psf-cta h2 {
+  margin: 0;
+  color: #fff;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 40px;
+}
+.psf-cta p {
+  max-width: 889px;
+  margin: 20px auto 0;
+  color: #c9c9c9;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 23px;
+}
+.psf-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 228px;
+  height: 60px;
+  margin-top: 39px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 18px;
+  text-decoration: none;
+  background: var(--home-blue);
+  border-radius: 10px;
+}
+.psf-cta-btn:hover {
+  background: #1757cc;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .psf-finish {
+    grid-template-columns: 440px minmax(0, 1fr);
+  }
+  .psf-finish-body {
+    padding: 36px 30px 36px 32px;
+  }
+  .psf-proscons {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .psf-finish {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .psf-finish-media {
+    aspect-ratio: 500 / 320;
+  }
+  .psf-finish-body {
+    padding: 32px 28px 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .psf-hero {
+    min-height: 0;
+    background-position: 72% center;
+  }
+  .psf-hero-inner {
+    padding: 96px 0 72px;
+  }
+  .psf-hero h1 {
+    font-size: 32px;
+    line-height: 38px;
+  }
+  .psf-hero p {
+    margin-top: 14px;
+    max-width: 100%;
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .psf-hero-btn {
+    width: auto;
+    min-width: 220px;
+    height: 52px;
+    margin-top: 36px;
+    padding: 0 24px;
+    font-size: 17px;
+  }
+
+  .psf-h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .psf-options {
+    padding-top: 56px;
+  }
+  .psf-finishes {
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .psf-finish-media {
+    aspect-ratio: 500 / 240;
+  }
+  .psf-finish-body {
+    padding: 22px 18px 26px;
+  }
+  .psf-finish-body h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .psf-finish-desc {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .psf-proscons {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 32px;
+  }
+  .psf-pc {
+    padding-top: 18px;
+  }
+  .psf-pc li {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .psf-pc li + li {
+    margin-top: 10px;
+  }
+  .psf-pc li::before {
+    top: 8px;
+  }
+
+  .psf-compare {
+    margin-top: 64px;
+    padding: 40px 0;
+  }
+  .psf-table-scroll {
+    margin-top: 32px;
+  }
+  .psf-tr {
+    min-height: 56px;
+  }
+  .psf-tr span {
+    font-size: 16px;
+    line-height: 21px;
+  }
+
+  .psf-factors {
+    padding-top: 64px;
+  }
+  .psf-factors-sub {
+    margin-top: 14px;
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .psf-factors-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 36px;
+  }
+  .psf-factor {
+    padding-bottom: 30px;
+  }
+  .psf-factor-head {
+    gap: 16px;
+  }
+  .psf-factor-num {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+  .psf-factor-title h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .psf-factor-rule {
+    margin-top: 14px;
+  }
+  .psf-factor > p {
+    margin: 12px 0 0;
+    max-width: 100%;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .psf-apps {
+    margin-top: 64px;
+    padding: 44px 0 48px;
+  }
+  .psf-apps-title {
+    font-size: 20px;
+    line-height: 26px;
+  }
+  .psf-apps .psf-table-scroll {
+    margin-top: 32px;
+  }
+
+  .psf-faq {
+    padding-top: 64px;
+  }
+  .psf-faq h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .psf-faq details:first-of-type {
+    margin-top: 28px;
+  }
+  .psf-faq summary {
+    padding: 20px 0 18px;
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .psf-faq details[open] summary {
+    padding-bottom: 6px;
+  }
+  .psf-faq details > p {
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .psf-cta {
+    margin-top: 72px;
+    min-height: 0;
+    padding: 48px 18px 56px;
+  }
+  .psf-cta h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+  .psf-cta p {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .psf-cta-btn {
+    width: 100%;
+    max-width: 280px;
+    height: 54px;
+    margin-top: 24px;
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .psf-h2,
+  .psf-faq h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}

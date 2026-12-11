@@ -61,7 +61,7 @@ test('private saved draft, public publication and withdrawal', async t => {
   const port = probe.address().port; await new Promise(resolve => probe.close(resolve));
   const base = `http://127.0.0.1:${port}`;
   const next = spawn(process.execPath, [createRequire(import.meta.url).resolve('next/dist/bin/next'), 'start', '-H', '127.0.0.1', '-p', String(port)],
-    { env: { ...process.env, SITE_URL: publicSite, WORDPRESS_URL: origin, SITE_INDEXABLE:'true', WORDPRESS_WEBHOOK_SECRET:secret, WORDPRESS_INQUIRY_SECRET:inquirySecret, CMS_SITE_CHROME:'true', CMS_PRIMARY_MENU:'primary', CMS_FOOTER_MENU:'' }, stdio: 'inherit' });
+    { env: { ...process.env, MOKOPCB_HOMEPAGE:'false', SITE_URL: publicSite, WORDPRESS_URL: origin, SITE_INDEXABLE:'true', WORDPRESS_WEBHOOK_SECRET:secret, WORDPRESS_INQUIRY_SECRET:inquirySecret, CMS_SITE_CHROME:'true', CMS_PRIMARY_MENU:'primary', CMS_FOOTER_MENU:'' }, stdio: 'inherit' });
   t.after(() => next.kill());
   for (let i = 0; i < 100; i++) {
     try { await fetch(base + '/preview/7'); break; } catch (error) { if (i === 99 || next.exitCode !== null) throw error; await wait(100); }
