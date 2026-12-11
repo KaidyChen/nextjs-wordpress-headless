@@ -9,6 +9,9 @@
 
 这次迭代保留现有英语专用路由，加入 URL locale 识别、代码维护页面注册、法语 PCB Design & Engineering 页面、语言感知的文档 `lang`、翻译链接、hreflang 和 sitemap alternates。
 
+## CMS后台插件列表
+Add WPGraphQL SEO，Polylang Pro，WP GraphQL Polylang(https://github.com/valu-digital/wp-graphql-polylang)
+
 ## URL 规则和路由分发
 
 - 默认英语不带前缀，例如 `/pcb-design-engineering/`。
