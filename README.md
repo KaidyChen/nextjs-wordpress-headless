@@ -1,6 +1,6 @@
 # 可复用的 WordPress Headless + Next.js 单站模板
 
-Next.js App Router + TypeScript。WordPress 管理文章、页面、草稿和 SEO；访客请求只使用匿名 WPGraphQL，不向浏览器分发应用密码。当前框架渲染标题和 Gutenberg 正文；未假设任何 ACF 字段组或业务模板。
+Next.js App Router + TypeScript。WordPress 管理博客文章、页面的 SEO 和翻译关系；非博客定制页面的结构与正文由前端代码维护。访客请求只使用匿名 WPGraphQL，不向浏览器分发应用密码。多语言实施规则见[多语言框架迭代说明](./docs/multilingual-framework-v2.md)。
 
 ## 选择前端部署平台
 
@@ -50,14 +50,14 @@ npm.cmd run dev -- --hostname 127.0.0.1
 
 `MOKOPCB_HOMEPAGE=true` 启用前端固定内容的项目首页和响应式主导航；首页区块不读取 ACF，Logo 使用 CMS 媒体路径，菜单从 WordPress 的 `HEADLESS_PRIMARY` 位置读取，暂不生成页脚。菜单中 `#` 不是有效的目标地址，请在后台配置实际链接。
 
-Latest Blog 最多显示 3 篇已发布文章。设置 `MOKOPCB_BLOG_CATEGORY_SLUG` 为当前首页语言对应的 WordPress 分类 slug；未配置或该分类没有文章时不显示博客区块。语言站点应分别配置自己的分类 slug。首页视觉/文案通过前端代码管理；WordPress 仍负责站点导航、文章和 Yoast SEO。生产部署需设置 `MOKOPCB_HOMEPAGE=true` 并包含 `public/home` 的静态素材。
+Latest Blog 最多显示 3 篇已发布文章。设置 `MOKOPCB_BLOG_CATEGORY_SLUG`；法语首页可单独设置 `MOKOPCB_BLOG_CATEGORY_SLUG_FR`。未配置或该分类没有文章时不显示首页博客区块。首页视觉/文案通过前端代码管理；WordPress 仍负责站点导航、文章和 Yoast SEO。生产部署需设置 `MOKOPCB_HOMEPAGE=true` 并包含 `public/home` 的静态素材。
 
 首页的 WordPress 草稿仍通过通用安全预览流程查看草稿标题和正文；它不会把尚未保存的浏览器输入或首页静态文案变成 CMS 内容。不要把草稿内容通过公开 GraphQL 查询发布。
 
 1. 安装 WordPress、WPGraphQL、Yoast SEO 和 WPGraphQL Yoast SEO Addon；使用可读的固定链接。安装本仓库插件 **1.4.0**。GraphQL 必须可由前端服务器匿名读取已发布内容，不要给公开查询配置管理员凭据。
 2. 从 [.env.example](./.env.example) 创建新项目的独立配置。只填写域名源（无路径、查询参数或凭据）。调试时 `SITE_URL=http://localhost:3000`、`SITE_INDEXABLE=false`。例如 MOKOPCB 正式站的 `WORDPRESS_URL=https://cms.mokopcb.com`、`SITE_URL=https://www.mokopcb.com`。不要把线上配置提交到模板。
 3. CMS 用 `HEADLESS_SITE_URL` 配置公开 View 地址；旧 `MOKOPCB_FRONTEND_URL` 仍兼容。可选 `HEADLESS_PREVIEW_URL` 单独指定预览部署，默认等于公开地址。每个部署的 `SITE_URL` 必须是它自己的访问地址，预览部署始终设置 `SITE_INDEXABLE=false`。不要更改 WordPress 自身的 Home/Site URL。
-4. 可选 `CMS_SITE_CHROME=true`：从 WordPress 读取站点名、语言、主题 Logo 和菜单，预览与公开页共用布局。`CMS_PRIMARY_MENU`、`CMS_FOOTER_MENU` 填后台菜单 slug，不需要的留空；菜单需分配到公开的主题位置，单菜单最多 100 项。默认关闭，不改变现有页面样式。
+4. 可选 `CMS_SITE_CHROME=true`：从 WordPress 读取站点名、主题 Logo 和菜单，预览与公开页共用布局。英语使用 `CMS_PRIMARY_MENU`、`CMS_FOOTER_MENU`；法语使用 `CMS_PRIMARY_MENU_FR`、`CMS_FOOTER_MENU_FR`。各语言菜单需分配到公开的主题位置，单菜单最多 100 项。默认关闭，不改变现有页面样式。
 5. 项目特有的 ACF 字段组应导出版本化，在 WPGraphQL 开启 **Show in GraphQL**。[查询层](./src/lib/wordpress.ts) 定义类型和 fragment，[公开路由](./src/app/[[...slug]]/page.tsx) 选择展示组件；增加 CPT 时也需更新[站点地图集合](./src/app/sitemap.ts)。预览目前读取标题和渲染后的正文；**新增独立 ACF 模板时**，在已鉴权的 `read` 回调显式映射所需字段，并让两条路由使用同一组件。不要通配导出所有自定义字段。
 
 ## 上线顺序：只让正式前端参与索引

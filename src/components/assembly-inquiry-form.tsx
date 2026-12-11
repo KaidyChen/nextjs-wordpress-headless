@@ -1,8 +1,11 @@
 'use client';
 
 import { useState, type ChangeEvent, type FormEvent } from 'react';
+import type { Locale } from '../lib/i18n';
+import { pageCopy, type PageCopyKey } from '../lib/page-copy';
 
-export function AssemblyInquiryForm() {
+export function AssemblyInquiryForm({ locale = 'en', page = 'pcb-design-engineering' }: { locale?: Locale; page?: PageCopyKey }) {
+  const t = (value: string) => pageCopy(locale, page, value);
   const [fileName, setFileName] = useState('');
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState('');
@@ -39,55 +42,57 @@ export function AssemblyInquiryForm() {
         }),
       });
       const result = await res.json();
-      setStatus(result.message);
+      setStatus(locale === 'fr'
+        ? (res.status === 201 ? t('Your inquiry has been received.') : t('The inquiry could not be confirmed. Please try again later.'))
+        : result.message);
       if (res.status === 201) {
         form.reset();
         setFileName('');
       }
     } catch {
-      setStatus('Submission could not be confirmed. Please check your connection.');
+      setStatus(t('Submission could not be confirmed. Please check your connection.'));
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <form className="pa-form" onSubmit={submit}>
+    <form className="pa-form" onSubmit={submit} lang={locale}>
       <div className="pa-form-grid">
         <label className="pa-field">
-          <span>Full Name</span>
+          <span>{t('Full Name')}</span>
           <input name="fullName" autoComplete="name" placeholder="Jane Doe" maxLength={100} required />
         </label>
         <label className="pa-field">
-          <span>Company Name</span>
+          <span>{t('Company Name')}</span>
           <input name="companyName" autoComplete="organization" placeholder="Acme Robotics" maxLength={160} />
         </label>
         <label className="pa-field">
-          <span>Phone Number</span>
+          <span>{t('Phone Number')}</span>
           <input name="phone" autoComplete="tel" placeholder="+1 555 0100" maxLength={40} />
         </label>
         <label className="pa-field">
-          <span>Business Email</span>
+          <span>{t('Business Email')}</span>
           <input name="businessEmail" type="email" autoComplete="email" placeholder="jane@company.com" maxLength={254} required />
         </label>
       </div>
 
       <div className="pa-field pa-upload-field">
-        <span>Upload PCB Gerber + BOM</span>
+        <span>{t('Upload PCB Gerber + BOM')}</span>
         <label className="pa-upload">
-          <span className="pa-upload-text">{fileName || 'Upload .zip / .gbr — up to 50 MB'}</span>
-          <span className="pa-browse">Browse</span>
+          <span className="pa-upload-text">{fileName || t('Upload .zip / .gbr — up to 50 MB')}</span>
+          <span className="pa-browse">{t('Browse')}</span>
           <input type="file" accept=".zip,.rar,.7z,.gbr,.gbrjob,.odb,.tgz" onChange={onFile} />
         </label>
       </div>
 
       <div className="pa-field">
-        <span>Project Details</span>
-        <textarea name="projectDetails" placeholder="Layer count, quantity, material, finish, lead time…" maxLength={1500} />
+        <span>{t('Project Details')}</span>
+        <textarea name="projectDetails" placeholder={t('Layer count, quantity, material, finish, lead time…')} maxLength={1500} />
       </div>
 
       <button className="pa-submit" type="submit" disabled={busy}>
-        {busy ? 'Sending…' : 'Submit'}
+        {busy ? t('Sending…') : t('Submit')}
       </button>
       <span className="pa-status" role="status">{status}</span>
     </form>
