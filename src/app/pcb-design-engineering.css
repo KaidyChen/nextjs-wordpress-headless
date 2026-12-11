@@ -1,0 +1,762 @@
+/* ==========================================================================
+   PCB Design & Engineering — /pcb-design-engineering/
+   Authority: Figma node 116:28 (1920 x 7400)
+   ========================================================================== */
+
+.pd-page {
+  background: #fff;
+  color: var(--home-ink);
+}
+.pd-page img {
+  display: block;
+}
+
+/* What do you already have ------------------------------------------------ */
+.pd-have {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding-top: 80px;
+}
+.pd-have-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px 48px;
+  margin-top: 60px;
+}
+.pd-have-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 188px;
+  padding: 29px 20px 17px 27px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(90, 107, 133, 0.08);
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(90, 107, 133, 0.1);
+}
+.pd-have-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pd-have-card h3 {
+  position: relative;
+  margin: 0;
+  max-width: 238px;
+  color: #0f1e33;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.pd-have-card p {
+  position: relative;
+  margin: 14px 0 0;
+  max-width: 238px;
+  color: #5a6b85;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.45px;
+}
+.pd-have-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 28px;
+  margin-top: auto;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: -0.45px;
+  text-decoration: none;
+  background: #1d63e6;
+  border: 1px solid rgba(111, 171, 255, 0.3);
+  border-radius: 54px;
+}
+.pd-have-btn:hover {
+  background: #1757cc;
+}
+
+/* Design & engineering services ------------------------------------------- */
+.pd-services {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding-top: 100px;
+}
+.pd-svc-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 53px 89px;
+  margin-top: 60px;
+}
+.pd-svc-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 210px;
+  padding: 36px 30px 22px;
+  background: #fff;
+  border: 1px solid rgba(90, 107, 133, 0.08);
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(90, 107, 133, 0.1);
+}
+.pd-svc-card h3 {
+  margin: 0;
+  color: #0f1e33;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.pd-svc-rule {
+  display: block;
+  width: 287px;
+  max-width: 100%;
+  height: 1px;
+  margin-top: 13px;
+  background: rgba(111, 171, 255, 0.3);
+}
+.pd-svc-card ul {
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-svc-card li {
+  color: #5a6b85;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.45px;
+}
+.pd-svc-card li::before {
+  content: "· ";
+}
+.pd-svc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-end;
+  width: 91px;
+  height: 25px;
+  margin-top: auto;
+  color: #1d63e6;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 13px;
+  letter-spacing: -0.45px;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid rgba(111, 171, 255, 0.3);
+  border-radius: 54px;
+}
+.pd-svc-btn:hover {
+  background: #f5f9ff;
+}
+
+/* Design workflow --------------------------------------------------------- */
+.pd-flow {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding-top: 100px;
+}
+.pd-flow-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 60px;
+}
+.pd-flow-line {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: rgba(111, 171, 255, 0.3);
+}
+.pd-flow-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.pd-flow-num {
+  display: block;
+  color: #1d63e6;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 30px;
+  letter-spacing: -0.45px;
+}
+.pd-flow-dot {
+  position: relative;
+  z-index: 1;
+  width: 13px;
+  height: 13px;
+  margin-top: 8px;
+  background: #1d63e6;
+  border-radius: 50%;
+}
+.pd-flow-step h3 {
+  margin: 25px 0 0;
+  color: #1d63e6;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.pd-flow-rule {
+  display: block;
+  width: 24px;
+  height: 1px;
+  margin-top: 17px;
+  background: #1d63e6;
+}
+.pd-flow-step ul {
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pd-flow-step li {
+  color: #5a6b85;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: -0.45px;
+}
+
+/* Design tools band ------------------------------------------------------- */
+.pd-tools {
+  margin-top: 86px;
+  padding: 81px 0 87px;
+  background: #0b1a33;
+}
+.pd-tools-inner {
+  position: relative;
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  min-height: 341px;
+}
+.pd-tools-copy {
+  max-width: 504px;
+}
+.pd-tools-copy h2 {
+  margin: 0;
+  max-width: 485px;
+  color: #fff;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 50px;
+  letter-spacing: -0.45px;
+}
+.pd-tools-copy > p {
+  margin: 20px 0 0;
+  max-width: 504px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: -0.45px;
+}
+.pd-tools-pills {
+  display: grid;
+  grid-template-columns: repeat(2, 220px);
+  gap: 20px;
+  margin-top: 43px;
+}
+.pd-tools-pill {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 57px;
+  color: #4f9cff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+  background: #142744;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+}
+.pd-tools-media {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 643px;
+  max-width: 54%;
+}
+.pd-tools-media img {
+  width: 100%;
+  height: 341px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* What will you receive --------------------------------------------------- */
+.pd-receive {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding-top: 100px;
+}
+.pd-recv-table {
+  margin: 60px 0 0;
+}
+.pd-recv-row {
+  display: grid;
+  grid-template-columns: 410px minmax(0, 1fr);
+  align-items: center;
+  min-height: 62px;
+  padding-left: 71px;
+  background: #fff;
+  border: 1px solid rgba(111, 171, 255, 0.3);
+}
+.pd-recv-row + .pd-recv-row {
+  margin-top: -1px;
+}
+.pd-recv-row:nth-child(even) {
+  background: #f9fbfe;
+}
+.pd-recv-row:first-child {
+  border-radius: 10px 10px 0 0;
+}
+.pd-recv-row:last-child {
+  border-radius: 0 0 10px 10px;
+}
+.pd-recv-row dt,
+.pd-recv-row dd {
+  margin: 0;
+  color: #5a6b85;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 25px;
+  letter-spacing: -0.45px;
+}
+
+/* Project highlights ------------------------------------------------------ */
+.pd-highlights {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding-top: 100px;
+}
+.pd-hl-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 90px;
+  margin-top: 60px;
+}
+.pd-hl-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 550px;
+  padding-bottom: 22px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e3e9f2;
+  border-radius: 15px;
+}
+.pd-hl-media {
+  width: 100%;
+  height: 225px;
+  object-fit: cover;
+}
+.pd-hl-card h3 {
+  margin: 12px 64px 0;
+  color: #0f1e33;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 25px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+.pd-hl-card > p {
+  margin: 12px 35px 0;
+  color: #5a6b85;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+.pd-hl-tags {
+  display: grid;
+  gap: 7px;
+  margin: 26px 31px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pd-hl-cards .pd-hl-card:nth-of-type(3) .pd-hl-tags {
+  margin-top: 46px;
+}
+
+.pd-hl-tags li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  color: #1d63e6;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+  border: 1px solid rgba(111, 171, 255, 0.3);
+  border-radius: 10px;
+}
+
+/* Move your design forward ------------------------------------------------ */
+.pd-next {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding-top: 100px;
+}
+.pd-next-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 38px;
+  margin-top: 60px;
+}
+.pd-next-card {
+  position: relative;
+  min-height: 208px;
+  padding: 57px 32px 32px;
+  background: #fff;
+  border: 1px solid rgba(90, 107, 133, 0.15);
+  border-radius: 15px;
+  box-shadow: 0 8px 22px rgba(15, 30, 51, 0.06);
+}
+.pd-next-num {
+  position: absolute;
+  top: 27px;
+  right: 27px;
+  color: #1d63e6;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+}
+.pd-next-card h3 {
+  margin: 0;
+  color: #0f1e33;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+}
+.pd-next-card p {
+  margin: 14px 0 0;
+  color: #5a6b85;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.45px;
+}
+.pd-next-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  margin-top: 37px;
+  padding: 0 18px;
+  color: #1d63e6;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: -0.45px;
+  text-decoration: none;
+  border: 1px solid #1d63e6;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(20, 39, 68, 0.15);
+}
+.pd-next-btn:hover {
+  background: #f5f9ff;
+}
+
+.pd-next-card:nth-of-type(3) .pd-next-btn{
+  margin-top: 17px;
+}
+
+/* Reused sections: FAQ / Blog / Contact ----------------------------------- */
+.pd-faq {
+  padding-top: 100px;
+}
+.pd-blog {
+  padding-top: 100px;
+}
+.pd-contact {
+  width: min(calc(100% - 48px), 1216px);
+  margin-inline: auto;
+  padding: 101px 0 93px;
+}
+.pd-contact > h2 {
+  margin: 0;
+  color: #000;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 21.6px;
+  text-align: center;
+}
+.pd-contact .pa-form {
+  margin-top: 60px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .pd-have-cards {
+    gap: 24px;
+  }
+  .pd-svc-cards {
+    gap: 28px;
+  }
+  .pd-hl-cards {
+    gap: 28px;
+  }
+  .pd-next-cards {
+    gap: 24px;
+  }
+  .pd-tools-media {
+    position: static;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 40px;
+  }
+  .pd-tools-inner {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pd-have-cards,
+  .pd-svc-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pd-hl-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pd-hl-card {
+    min-height: 0;
+  }
+  .pd-hl-tags {
+    margin-top: 32px;
+  }
+  .pd-flow-track {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px 24px;
+  }
+  .pd-flow-line,
+  .pd-flow-dot {
+    display: none;
+  }
+  .pd-flow-step h3 {
+    margin-top: 16px;
+  }
+  .pd-next-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .pd-have-cards,
+  .pd-svc-cards,
+  .pd-hl-cards,
+  .pd-next-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pd-recv-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+    padding: 14px 24px;
+  }
+  .pd-flow-track {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pd-tools-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .pd-have {
+    padding-top: 56px;
+  }
+  .pd-have-cards {
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .pd-have-card {
+    min-height: 196px;
+    padding: 24px 20px 20px 22px;
+  }
+  .pd-have-card h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .pd-have-card p {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pd-have-btn {
+    width: 108px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .pd-services,
+  .pd-flow,
+  .pd-receive,
+  .pd-highlights,
+  .pd-next,
+  .pd-faq,
+  .pd-blog {
+    padding-top: 48px;
+  }
+  .pd-svc-cards {
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .pd-svc-card {
+    min-height: 0;
+    padding: 24px 22px 20px;
+  }
+  .pd-svc-card h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .pd-svc-card li {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pd-svc-btn {
+    width: 108px;
+    height: 36px;
+    margin-top: 18px;
+    font-size: 15px;
+  }
+
+  .pd-flow-track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    margin-top: 28px;
+  }
+  .pd-flow-num {
+    font-size: 26px;
+  }
+  .pd-flow-step h3 {
+    margin-top: 8px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .pd-flow-rule {
+    margin-top: 10px;
+  }
+  .pd-flow-step li {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .pd-tools {
+    margin-top: 48px;
+    padding: 40px 0;
+  }
+  .pd-tools-copy h2 {
+    font-size: 26px;
+    line-height: 34px;
+  }
+  .pd-tools-copy > p {
+    margin-top: 14px;
+    font-size: 15px;
+    line-height: 24px;
+  }
+  .pd-tools-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .pd-tools-pill {
+    height: 48px;
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pd-tools-media {
+    margin-top: 24px;
+  }
+  .pd-tools-media img {
+    height: auto;
+  }
+
+  .pd-recv-table {
+    margin-top: 28px;
+  }
+  .pd-recv-row {
+    min-height: 0;
+    padding: 14px 20px;
+  }
+  .pd-recv-row dt,
+  .pd-recv-row dd {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .pd-hl-cards {
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .pd-hl-media {
+    height: 200px;
+  }
+  .pd-hl-card h3 {
+    margin: 12px 20px 0;
+    font-size: 18px;
+    line-height: 26px;
+  }
+  .pd-hl-card > p {
+    margin: 10px 20px 0;
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pd-hl-tags {
+    margin: 20px 20px 0;
+  }
+
+  .pd-next-cards {
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .pd-next-card {
+    min-height: 0;
+    padding: 24px 22px;
+  }
+  .pd-next-num {
+    top: 20px;
+    right: 20px;
+    font-size: 24px;
+  }
+  .pd-next-card h3 {
+    font-size: 18px;
+    line-height: 24px;
+  }
+  .pd-next-card p {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pd-next-btn {
+    height: 40px;
+    margin-top: 16px;
+    font-size: 15px;
+  }
+
+  .pd-contact {
+    padding: 48px 0 56px;
+  }
+  .pd-contact > h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+  .pd-contact .pa-form {
+    margin-top: 24px;
+  }
+}

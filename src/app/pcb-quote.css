@@ -1,0 +1,645 @@
+/* ==========================================================================
+   Request a PCB Quote — /pcb-quote/
+   Scope: .pqf-page (root also carries .project-home for design tokens)
+   ========================================================================== */
+
+.pqf-page {
+  background: #fff;
+  color: var(--home-ink);
+}
+
+/* Hero ------------------------------------------------------------------- */
+.pqf-hero {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
+  background: #eef7ff url("/media/2026/12/Request-a-PCB-Quote-Banner.webp") right center / cover no-repeat;
+}
+.pqf-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #eef7ff 0%, rgba(238, 247, 255, 0.94) 34%, rgba(238, 247, 255, 0) 62%);
+  pointer-events: none;
+}
+.pqf-hero-inner {
+  position: relative;
+  z-index: 1;
+  width: min(calc(100% - 48px), 1486px);
+  margin-inline: auto;
+  padding-top: 178px;
+}
+.pqf-hero h1 {
+  margin: 0;
+  color: var(--home-blue);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 45px;
+  letter-spacing: -0.45px;
+}
+.pqf-hero p {
+  margin: 26px 0 0;
+  max-width: 763px;
+  color: #112145;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 23px;
+}
+
+/* Layout ----------------------------------------------------------------- */
+.pqf-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 995px) 340px;
+  gap: 31px;
+  align-items: start;
+  width: min(calc(100% - 48px), 1366px);
+  margin: 80px auto 88px;
+}
+.pqf-col {
+  min-width: 0;
+}
+.pqf-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+/* Form cards ------------------------------------------------------------- */
+.pqf-card {
+  padding: 52px 49px 56px;
+  background: #fff;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+}
+.pqf-card + .pqf-card {
+  margin-top: 60px;
+}
+.pqf-card h2 {
+  margin: 0;
+  color: #0f1e33;
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 28px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+.pqf-sub {
+  margin: 20px 0 0;
+  color: var(--home-muted);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+
+/* Field groups ----------------------------------------------------------- */
+.pqf-group {
+  margin-top: 60px;
+  padding-top: 60px;
+  border-top: 1px solid #e3e9f2;
+}
+.pqf-sub + .pqf-group {
+  margin-top: 45px;
+  padding-top: 0;
+  border-top: 0;
+}
+.pqf-card--plain .pqf-sub + .pqf-group {
+  margin-top: 56px;
+}
+.pqf-label {
+  display: block;
+  margin: 0 0 20px;
+  padding: 0;
+  color: #1e1e1e;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+
+/* Option chips ----------------------------------------------------------- */
+.pqf-chips {
+  display: grid;
+  gap: 15px 23px;
+}
+.pqf-chips--six {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.pqf-chips--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px 18px;
+}
+.pqf-chips--types {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 267px;
+  gap: 15px 20px;
+}
+.pqf-chips--panel {
+  grid-template-columns: 190px 190px minmax(0, 1fr);
+  gap: 15px 26px;
+}
+.pqf-chip {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  height: 45px;
+  padding: 0 8px 0 27px;
+  background: #fff;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+  border-radius: 5px;
+  box-shadow: 0 4px 22px rgba(26, 46, 75, 0.04);
+  cursor: pointer;
+}
+.pqf-chip--wide {
+  grid-column: span 2;
+}
+.pqf-chip input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.pqf-radio {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border: 1px solid var(--home-blue);
+  border-radius: 50%;
+  background: #fff;
+  transition: background-color 120ms ease;
+}
+.pqf-chip-text {
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pqf-chip:hover {
+  border-color: rgba(29, 99, 230, 0.45);
+}
+.pqf-chip:has(input:checked) {
+  border-color: var(--home-blue);
+}
+.pqf-chip input:checked ~ .pqf-radio {
+  background: var(--home-blue);
+}
+.pqf-chip:has(input:focus-visible) {
+  outline: 2px solid var(--home-blue);
+  outline-offset: 2px;
+}
+
+/* Upload boxes ----------------------------------------------------------- */
+.pqf-upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 141px;
+  background: #f5f9ff;
+  border: 1px dashed rgba(111, 171, 255, 0.5);
+  border-radius: 5px;
+  cursor: pointer;
+}
+.pqf-upload input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.pqf-upload-text {
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+  text-align: center;
+  padding: 0 16px;
+}
+.pqf-upload:hover {
+  border-color: var(--home-blue);
+}
+.pqf-upload:focus-within {
+  outline: 2px solid var(--home-blue);
+  outline-offset: 2px;
+}
+
+/* Textarea / inputs ------------------------------------------------------ */
+.pqf-page textarea,
+.pqf-page input[type="text"],
+.pqf-page input[type="email"],
+.pqf-page input[type="tel"],
+.pqf-page input[type="number"],
+.pqf-field input {
+  width: 100%;
+  color: #1e1e1e;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  background: #fff;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+  border-radius: 5px;
+  box-shadow: 0 4px 22px rgba(26, 46, 75, 0.04);
+}
+.pqf-page textarea {
+  height: 141px;
+  padding: 14px;
+  line-height: 1.5;
+  border-color: rgba(111, 171, 255, 0.5);
+  resize: vertical;
+}
+.pqf-page input[type="text"],
+.pqf-page input[type="email"],
+.pqf-page input[type="tel"],
+.pqf-page input[type="number"],
+.pqf-field input {
+  height: 45px;
+  padding: 0 14px;
+  line-height: 45px;
+}
+.pqf-page textarea:focus,
+.pqf-page input:focus,
+.pqf-field input:focus {
+  outline: none;
+  border-color: var(--home-blue);
+}
+
+/* Quantity --------------------------------------------------------------- */
+.pqf-quantity {
+  position: relative;
+  width: 287px;
+  max-width: 100%;
+}
+.pqf-quantity input {
+  padding-right: 52px;
+}
+.pqf-quantity span {
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  transform: translateY(-50%);
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  pointer-events: none;
+}
+
+/* Board dimensions ------------------------------------------------------- */
+.pqf-dims {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 15px minmax(0, 1fr);
+  gap: 26px;
+  align-items: end;
+}
+.pqf-dims-field span {
+  display: block;
+  margin-bottom: 9px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+}
+.pqf-dims-x {
+  padding-bottom: 15px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 15px;
+  text-align: center;
+}
+
+/* Sidebar — Contact Information ----------------------------------------- */
+.pqf-contact {
+  padding: 29px 27px 19px;
+  background: #fff;
+  border: 1px solid rgba(223, 223, 223, 0.5);
+  border-radius: 10px;
+}
+.pqf-side-title {
+  margin: 0;
+  color: var(--home-blue);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+  text-align: center;
+}
+.pqf-contact .pqf-side-title {
+  margin-bottom: 37px;
+}
+.pqf-field {
+  display: block;
+}
+.pqf-field + .pqf-field {
+  margin-top: 25px;
+}
+.pqf-field span {
+  display: block;
+  margin-bottom: 10px;
+  color: #1e1e1e;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+.pqf-submit {
+  display: block;
+  width: 100%;
+  height: 45px;
+  margin-top: 25px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+  background: var(--home-blue);
+  border: 0;
+  border-radius: 5px;
+  box-shadow: 0 4px 22px rgba(26, 46, 75, 0.04);
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.pqf-submit:hover {
+  background: #1757cc;
+}
+.pqf-submit:disabled {
+  opacity: 0.65;
+  cursor: default;
+  background: var(--home-blue);
+}
+.pqf-status {
+  display: block;
+  margin-top: 12px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+}
+.pqf-status:empty {
+  display: none;
+}
+
+/* Sidebar — What Happens Next ------------------------------------------- */
+.pqf-next {
+  padding: 29px 27px 40px;
+  background: #dff1ff;
+  border-radius: 10px;
+}
+.pqf-next .pqf-side-title {
+  margin-bottom: 37px;
+}
+.pqf-next ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pqf-next li {
+  position: relative;
+  padding-left: 16px;
+}
+.pqf-next li + li {
+  margin-top: 25px;
+}
+.pqf-next li::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 2px;
+  height: 56px;
+  background: var(--home-blue);
+}
+.pqf-next strong {
+  display: block;
+  color: #1e1e1e;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+.pqf-next p {
+  margin: 11px 0 0;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 15px;
+  letter-spacing: -0.45px;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+/* Keep the sidebar (Contact Information + What Happens Next) in view on desktop */
+@media (min-width: 1025px) {
+  .pqf-aside {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .pqf-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 24px;
+  }
+  .pqf-card {
+    padding: 44px 40px 48px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pqf-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .pqf-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pqf-hero {
+    min-height: 420px;
+    background-position: 72% center;
+  }
+  .pqf-hero-inner {
+    padding-top: 96px;
+  }
+  .pqf-hero h1 {
+    font-size: 34px;
+    line-height: 38px;
+  }
+  .pqf-hero p {
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .pqf-layout {
+    width: calc(100% - 32px);
+    margin: 48px auto 56px;
+  }
+  .pqf-card {
+    padding: 32px 20px 36px;
+  }
+  .pqf-card + .pqf-card {
+    margin-top: 32px;
+  }
+  .pqf-card h2 {
+    font-size: 30px;
+    line-height: 34px;
+  }
+  .pqf-sub {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+  .pqf-group {
+    margin-top: 36px;
+    padding-top: 36px;
+  }
+  .pqf-sub + .pqf-group,
+  .pqf-card--plain .pqf-sub + .pqf-group {
+    margin-top: 28px;
+  }
+  .pqf-label {
+    margin-bottom: 14px;
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .pqf-chips--six,
+  .pqf-chips--three,
+  .pqf-chips--types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .pqf-chips--panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .pqf-chip {
+    height: auto;
+    min-height: 42px;
+    padding: 6px 10px 6px 16px;
+    gap: 10px;
+  }
+  .pqf-chip-text {
+    font-size: 15px;
+    line-height: 20px;
+    white-space: normal;
+  }
+  .pqf-upload {
+    height: 110px;
+  }
+  .pqf-upload-text {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pqf-page textarea,
+  .pqf-page input[type="text"],
+  .pqf-page input[type="email"],
+  .pqf-page input[type="tel"],
+  .pqf-page input[type="number"],
+  .pqf-field input {
+    font-size: 16px;
+  }
+  .pqf-page input[type="text"],
+  .pqf-page input[type="email"],
+  .pqf-page input[type="tel"],
+  .pqf-page input[type="number"],
+  .pqf-field input {
+    height: 44px;
+  }
+  .pqf-page textarea {
+    height: 120px;
+  }
+  .pqf-quantity {
+    width: 100%;
+  }
+  .pqf-quantity span,
+  .pqf-dims-field span,
+  .pqf-dims-x {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pqf-dims {
+    grid-template-columns: minmax(0, 1fr) 15px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .pqf-aside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .pqf-contact {
+    padding: 24px 20px 20px;
+  }
+  .pqf-next {
+    padding: 24px 20px 28px;
+  }
+  .pqf-side-title {
+    font-size: 22px;
+    line-height: 28px;
+  }
+  .pqf-contact .pqf-side-title,
+  .pqf-next .pqf-side-title {
+    margin-bottom: 24px;
+  }
+  .pqf-field span {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pqf-status {
+    font-size: 15px;
+    line-height: 22px;
+  }
+  .pqf-next strong {
+    font-size: 15px;
+    line-height: 20px;
+  }
+  .pqf-next p {
+    font-size: 15px;
+    line-height: 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pqf-hero {
+    min-height: 380px;
+    background-position: 76% center;
+  }
+  .pqf-hero-inner {
+    padding-top: 72px;
+  }
+  .pqf-hero h1 {
+    font-size: 28px;
+    line-height: 32px;
+  }
+  .pqf-hero p {
+    font-size: 15px;
+    line-height: 23px;
+  }
+  .pqf-layout {
+    width: calc(100% - 24px);
+    margin: 32px auto 48px;
+  }
+  .pqf-card {
+    padding: 28px 16px 32px;
+  }
+  .pqf-card h2 {
+    font-size: 26px;
+    line-height: 30px;
+  }
+  .pqf-sub {
+    font-size: 15px;
+    line-height: 21px;
+  }
+}

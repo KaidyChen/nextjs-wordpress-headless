@@ -8,3 +8,6 @@ img, video { max-width: 100%; height: auto; }
 .inquiry-form { max-width: 36rem; gap: 1rem; }
 .inquiry-form input, .inquiry-form textarea, .inquiry-form button { padding: .5rem; font: inherit; }
 .inquiry-form button { justify-self: start; }
+.site-language-switcher { display: flex; align-items: center; gap: .65rem; }
+.site-language-switcher a { color: inherit; font-size: .875rem; text-decoration: none; }
+.site-language-switcher a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: .2em; }

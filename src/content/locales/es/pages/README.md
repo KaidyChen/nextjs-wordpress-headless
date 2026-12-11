@@ -1,0 +1,1 @@
+Place Spanish page content here, with one file per code-maintained page. Each file exports `copy` strings and may include a `media` map keyed by that page's semantic image keys. Omitted image keys use the page's default English image. Register the page content in `src/lib/page-copy.ts`.

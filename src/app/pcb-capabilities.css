@@ -1,0 +1,890 @@
+/* PCB Capabilities page */
+.cap-page {
+  background: #fff;
+}
+
+.cap-page h2 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  line-height: 28px;
+  text-align: center;
+}
+
+.cap-sub {
+  margin: 17px auto 0;
+  max-width: 660px;
+  color: var(--home-muted);
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  line-height: 20px;
+  text-align: center;
+}
+
+/* Hero */
+.cap-hero {
+  min-height: 600px;
+  background: #eef6ff url("/media/2026/12/PCB-Capabilities-Banner.webp") center / cover no-repeat;
+}
+
+.cap-hero-inner {
+  width: min(calc(100% - 48px), 1486px);
+  margin-inline: auto;
+  padding-top: 132px;
+}
+
+.cap-hero h1 {
+  margin: 0;
+  color: var(--home-blue);
+  font-size: 50px;
+  font-weight: 700;
+  line-height: 45px;
+}
+
+.cap-hero-inner p {
+  margin: 29px 0 0;
+  color: #112145;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+.cap-hero-cta {
+  display: inline-flex;
+  width: 220px;
+  height: 52px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 67px;
+  border: 1px solid #cfe0fb;
+  border-radius: 26px;
+  color: var(--home-blue);
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(11 26 51 / 8%);
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.cap-hero-cta:hover {
+  color: #fff;
+  background: var(--home-blue);
+}
+
+/* Specifications */
+.cap-specs {
+  padding-top: 80px;
+}
+
+.cap-specs-grid {
+  display: grid;
+  grid-template-columns: 297px minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 47px;
+}
+
+.cap-specs-side-head {
+  margin: 0 0 32px;
+  color: var(--home-blue);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.cap-specs-chips {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cap-chip {
+  display: flex;
+  min-height: 50px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  color: #000;
+  background: #D7DDE54D;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: -0.2px;
+  line-height: 20px;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+
+.cap-chip::before {
+  content: "";
+  width: 2px;
+  height: 25px;
+  flex: 0 0 auto;
+  border-radius: 2px;
+  background: #A6B1C24D;
+}
+
+.cap-chip:hover {
+  background: #e2eeff;
+}
+
+
+.cap-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.cap-table tbody {
+  display: block;
+  overflow: hidden;
+  margin-bottom: 21px;
+  border: 1px solid #CAE0FF;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cap-table tbody:last-child {
+  margin-bottom: 0;
+}
+
+.cap-table tr {
+  display: grid;
+  grid-template-columns: 370px minmax(0, 1fr);
+  min-height: 63px;
+  align-items: stretch;
+}
+
+.cap-table .cap-head {
+  background: #e8f2ff;
+}
+
+.cap-table th,
+.cap-table td {
+  display: flex;
+  min-width: 0;
+  box-sizing: border-box;
+  align-items: center;
+  padding: 10px 20px 10px 42px;
+  text-align: left;
+}
+
+.cap-table .cap-head th {
+  padding-block: 0;
+  color: #1A2F4E;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.cap-table .cap-head th + th {
+  color: #1a2f4e;
+  font-weight: 500;
+}
+
+.cap-table .cap-row td {
+  color: #000;
+  font-size: 18px;
+  font-weight: 300;
+  line-height: 20px;
+}
+
+.cap-table .cap-row + .cap-row td {
+  border-top: 1px solid #CAE0FF;
+}
+
+/* Closer look */
+.cap-closer {
+  padding-top: 84px;
+}
+
+.cap-closer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 300px);
+  justify-content: space-between;
+  margin-top: 43px;
+}
+
+.cap-closer-card {
+  display: flex;
+  min-height: 250px;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 40px;
+  border: 1px solid #eef3fa;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(16 31 58 / 8%);
+  text-align: center;
+}
+
+.cap-closer-icon {
+  display: flex;
+  width: 47px;
+  height: 47px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--home-blue);
+  background: #cae0ff;
+}
+
+.cap-closer-icon svg {
+  width: 32px;
+  height: 32px;
+}
+
+.cap-closer-card h3 {
+  display: flex;
+  max-width: 190px;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  margin: 9px 0 0;
+  color: var(--home-ink);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  line-height: 20px;
+}
+
+.cap-closer-rule {
+  display: block;
+  width: 51px;
+  height: 2px;
+  flex: 0 0 auto;
+  margin-top: 20px;
+  background: #b9d3f7;
+}
+
+.cap-closer-card p {
+  margin: 26px 0 0;
+  max-width: 212px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  line-height: 15px;
+}
+
+/* PCB types & technologies */
+.cap-types {
+  padding-top: 82px;
+}
+
+.cap-group {
+  margin-top: 40px;
+}
+
+.cap-group + .cap-group {
+  margin-top: 45px;
+}
+
+.cap-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cap-group-head::before {
+  content: "";
+  width: 5px;
+  height: 27px;
+  flex: 0 0 auto;
+  border-radius: 1px;
+  background: var(--home-blue);
+}
+
+.cap-group-head h3 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  line-height: 20px;
+}
+
+.cap-structure-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 337px);
+  justify-content: space-between;
+  margin-top: 23px;
+}
+
+.cap-board-card {
+  overflow: hidden;
+  border: 1px solid #f0f4fa;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(16 31 58 / 6%);
+}
+
+.cap-board-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 337 / 180;
+  object-fit: cover;
+}
+
+.cap-board-body {
+  padding: 27px 41px 28px;
+}
+
+.cap-board-body h3,
+.cap-wide-body h3 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  line-height: 20px;
+}
+
+.cap-board-body p,
+.cap-wide-body p {
+  margin: 15px 0 0;
+  max-width: 212px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  line-height: 15px;
+}
+
+.cap-learn {
+  display: inline-flex;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 25px;
+  padding: 0 11px;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--home-blue-bright);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  line-height: 13px;
+  text-decoration: none;
+}
+
+.cap-learn:hover {
+  background: var(--home-blue);
+}
+
+.cap-wide-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 568px);
+  gap: 28px 80px;
+  justify-content: space-between;
+  margin-top: 91px;
+}
+
+.cap-wide-card {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid #f0f4fa;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(16 31 58 / 6%);
+}
+
+.cap-wide-card img {
+  display: block;
+  width: 276px;
+  flex: 0 0 auto;
+  align-self: stretch;
+  object-fit: cover;
+}
+
+.cap-wide-body {
+  min-width: 0;
+  padding: 35px 24px 24px 41px;
+}
+
+.cap-tech-grid {
+  margin-top: 26px;
+}
+
+/* Production capability */
+.cap-production {
+  padding-top: 60px;
+}
+
+.cap-production .cap-sub {
+  max-width: 600px;
+  line-height: 25px;
+}
+
+.cap-production-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 354px);
+  justify-content: space-between;
+  margin-top: 37px;
+}
+
+.cap-production-card {
+  overflow: hidden;
+  border: 1px solid #f0f4fa;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(16 31 58 / 6%);
+}
+
+.cap-production-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 354 / 150;
+  object-fit: cover;
+}
+
+.cap-production-body {
+  padding: 25px 32px 31px;
+}
+
+.cap-production-body h3 {
+  margin: 0;
+  color: var(--home-ink);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.45px;
+  line-height: 20px;
+}
+
+.cap-production-body p {
+  margin: 15px 0 0;
+  max-width: 260px;
+  color: var(--home-muted);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.45px;
+  line-height: 15px;
+}
+
+/* FAQ */
+.cap-faq {
+  padding-top: 102px;
+}
+
+.cap-faq h2 {
+  margin-bottom: 45px;
+  color: #000;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 22px;
+  text-align: left;
+}
+
+.cap-faq-list summary {
+  color: #2d2d2d;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 30px;
+}
+
+.cap-faq-list details[open] summary {
+  color: var(--home-blue);
+}
+
+.cap-faq-list details:first-child[open] summary {
+  padding-top: 0;
+}
+
+/* CTA */
+.cap-cta {
+  margin-top: 90px;
+  padding-bottom: 73px;
+  background:
+    linear-gradient(118deg, rgb(255 255 255 / 4%) 0 22%, transparent 22%),
+    linear-gradient(118deg, transparent 0 74%, rgb(255 255 255 / 3%) 74%),
+    #0b1a33;
+}
+
+.cap-cta-inner {
+  padding-top: 88px;
+  text-align: center;
+}
+
+.cap-cta h2 {
+  color: #fff;
+  font-size: 35px;
+  letter-spacing: 0;
+  line-height: 40px;
+  text-align: center;
+}
+
+.cap-cta-inner p {
+  margin: 9px auto 0;
+  max-width: 700px;
+  color: #c9c9c9;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 23px;
+}
+
+.cap-cta-btn {
+  display: inline-flex;
+  width: 228px;
+  height: 60px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 50px;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--home-blue);
+  font-size: 18px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 160ms ease;
+}
+
+.cap-cta-btn:hover {
+  background: var(--home-blue-bright);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .cap-closer-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .cap-structure-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .cap-wide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 40px;
+  }
+
+  .cap-production-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .cap-table tr {
+    grid-template-columns: 39% 61%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .cap-page h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .cap-hero {
+    min-height: 500px;
+  }
+
+  .cap-hero-inner {
+    padding-top: 96px;
+  }
+
+  .cap-hero h1 {
+    font-size: 38px;
+    line-height: 42px;
+  }
+
+  .cap-hero-inner p {
+    margin-top: 16px;
+    font-size: 23px;
+    line-height: 32px;
+  }
+
+  .cap-hero-cta {
+    margin-top: 36px;
+  }
+
+  .cap-specs-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .cap-specs-chips {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cap-specs-side-head {
+    margin-bottom: 16px;
+  }
+
+  .cap-chip {
+    height: 46px;
+    font-size: 16px;
+  }
+
+  .cap-table th,
+  .cap-table td {
+    padding-left: 24px;
+  }
+
+  .cap-table .cap-head th {
+    font-size: 20px;
+  }
+
+  .cap-closer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cap-structure-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cap-wide-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 60px;
+  }
+
+  .cap-wide-card img {
+    width: 40%;
+  }
+
+  .cap-tech-grid {
+    margin-top: 26px;
+  }
+
+  .cap-production-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .cap-page h2 {
+    font-size: 24px;
+    line-height: 30px;
+  }
+
+  .cap-sub {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 21px;
+  }
+
+  .cap-specs,
+  .cap-closer,
+  .cap-types,
+  .cap-production {
+    padding-top: 52px;
+  }
+
+  .cap-specs-chips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .cap-table tr {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    padding: 12px 0;
+  }
+
+  .cap-table th,
+  .cap-table td {
+    padding: 2px 20px 2px 24px;
+  }
+
+  .cap-table .cap-head {
+    padding: 10px 0;
+  }
+
+  .cap-table .cap-head th {
+    font-size: 16px;
+  }
+
+  .cap-table .cap-row td {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .cap-table .cap-row td:first-child {
+    color: var(--home-ink);
+    font-weight: 500;
+  }
+
+  .cap-table .cap-row + .cap-row td {
+    border-top: 0;
+  }
+
+  .cap-table .cap-row {
+    border-top: 1px solid #edf3fa;
+  }
+
+  .cap-closer-grid,
+  .cap-structure-grid,
+  .cap-production-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cap-closer-card {
+    min-height: 0;
+    padding: 24px 28px;
+  }
+
+  .cap-wide-card img {
+    width: 36%;
+    min-height: 180px;
+  }
+
+  .cap-wide-body {
+    padding: 28px 20px 24px 28px;
+  }
+
+  .cap-faq {
+    padding-top: 60px;
+  }
+
+  .cap-faq h2 {
+    margin-bottom: 28px;
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .cap-faq-list summary {
+    gap: 16px;
+    font-size: 18px;
+    line-height: 25px;
+  }
+
+  .cap-faq-list details > p {
+    margin-right: 24px;
+  }
+
+  .cap-cta {
+    margin-top: 60px;
+    padding-bottom: 48px;
+  }
+
+  .cap-cta-inner {
+    padding-top: 52px;
+  }
+
+  .cap-cta h2 {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .cap-cta-btn {
+    width: 190px;
+    height: 52px;
+    margin-top: 32px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .cap-hero {
+    min-height: 420px;
+  }
+
+  .cap-hero-inner {
+    padding-top: 78px;
+  }
+
+  .cap-hero h1 {
+    font-size: 34px;
+    line-height: 40px;
+  }
+
+  .cap-hero-inner p {
+    margin-top: 12px;
+    font-size: 19px;
+    line-height: 27px;
+  }
+
+  .cap-hero-inner p br {
+    display: none;
+  }
+
+  .cap-hero-cta {
+    width: 190px;
+    height: 46px;
+    margin-top: 28px;
+    font-size: 16px;
+  }
+
+  .cap-page h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .cap-specs-chips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cap-chip {
+    height: 44px;
+    font-size: 15px;
+  }
+
+  .cap-table .cap-head {
+    display: none;
+  }
+
+  .cap-closer-grid {
+    margin-top: 28px;
+  }
+
+  .cap-group {
+    margin-top: 30px;
+  }
+
+  .cap-wide-grid {
+    margin-top: 40px;
+  }
+
+  .cap-wide-card {
+    flex-direction: column;
+  }
+
+  .cap-wide-card img {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 276 / 180;
+  }
+
+  .cap-wide-body {
+    padding: 22px 24px 24px;
+  }
+
+  .cap-production-grid {
+    gap: 20px;
+  }
+
+  .cap-faq h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .cap-faq-list summary {
+    padding-right: 28px;
+    font-size: 16px;
+    line-height: 23px;
+  }
+
+  .cap-faq-list details > p {
+    margin-right: 0;
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .cap-cta h2 {
+    font-size: 22px;
+    line-height: 28px;
+  }
+
+  .cap-cta-inner p {
+    font-size: 14px;
+    line-height: 21px;
+  }
+}
